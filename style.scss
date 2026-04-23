@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+/* ================= VARIABLES ================= */
+
+$primary-color: #fbbf24;
+$dark-color: #0f172a;
+$text-color: #334155;
+$light-bg: #f8fafc;
+$white: #ffffff;
+
+$transition: all 0.3s ease;
+$radius-full: 50px;
+
+/* ================= MIXINS ================= */
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-base {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: $radius-full;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  border: none;
+}
+
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: $text-color;
+  background-color: $light-bg;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: $transition;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+  @include button-base;
+
+  &.primary {
+    background-color: $primary-color;
+    color: $dark-color;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba($primary-color, 0.4);
+    }
+  }
+
+  &.outline {
+    border: 2px solid $white;
+    color: $white;
+
+    &:hover {
+      background-color: $white;
+      color: $dark-color;
+    }
+  }
+}
+
+/* ================= HEADER ================= */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $white;
+
+      span {
+        color: $primary-color;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      color: $white;
+
+      li {
+        &:hover {
+          color: $primary-color;
+        }
+      }
+    }
+  }
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(
+      rgba($dark-color, 0.7),
+      rgba($dark-color, 0.8)
+    ),
+    url('assets/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  @include flex-center;
+  color: $white;
+  text-align: center;
+
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+
+      span {
+        background: linear-gradient(to right, $primary-color, darken($primary-color, 10%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+}
+
+/* ================= FEATURES ================= */
+
+.features {
+  padding: 100px 0;
+  background: $white;
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    .feature-card {
+      padding: 40px;
+      border-radius: 20px;
+      background: $light-bg;
+      transition: $transition;
+
+      &:hover {
+        transform: translateY(-10px);
+        border: 1px solid $primary-color;
+      }
+    }
+  }
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  padding: 60px 0;
+  background: $dark-color;
+  color: $white;
+  text-align: center;
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+}
